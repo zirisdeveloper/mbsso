@@ -1,0 +1,24 @@
+Options -Indexes -MultiViews
+
+<FilesMatch "(^\.|\.(env|conf|json|log|md|sh)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Préserve l'en-tête Authorization pour l'API serveur-à-serveur
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Si le fichier ou répertoire statique existe dans public/, le servir directement et stopper
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Calcule dynamiquement le préfixe (Alias /mbsso, /zirisso ou racine /) pour éviter toute boucle AH00124
+    RewriteCond %{REQUEST_URI}::$1 ^(/.+)/(.*)::\2$
+    RewriteRule ^(.*) - [E=BASE:%1]
+    RewriteRule ^ %{ENV:BASE}/index.php [QSA,L]
+</IfModule>
+

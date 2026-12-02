@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo Entreprise">
+  <defs>
+    <linearGradient id="mbssoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#1d70b8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#mbssoGrad)"/>
+  <path d="M32 14L48 21V31C48 41.2 41.2 49.4 32 52C22.8 49.4 16 41.2 16 31V21L32 14Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="32" cy="29" r="4.5" fill="#ffffff"/>
+  <path d="M29.5 33.5H34.5L35.5 41H28.5L29.5 33.5Z" fill="#ffffff"/>
+</svg>
+

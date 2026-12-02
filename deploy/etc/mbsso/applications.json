@@ -1,0 +1,160 @@
+{
+    "categories": [
+        "DATABASE",
+        "APP SERVERS",
+        "NOTIFICATIONS",
+        "REPORTING",
+        "DEVOPS",
+        "AUTRES APPLICATIONS"
+    ],
+    "applications": [
+        {
+            "application_id": "OAM",
+            "application_name": "ORACLE ACCESS MNGT",
+            "description": "Gestion d'accés des developpeurs aux serveurs BDDS.",
+            "base_url": "https://10.118.3.100/zirioam",
+            "login_url": "https://10.118.3.100/zirioam",
+            "sso_enabled": true,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_oam",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "DATABASE",
+            "status": "active",
+            "users_filter": "",
+            "session_mapping": {
+                "admin_user": "{username}"
+            }
+        },
+        {
+            "application_id": "check-bdds",
+            "application_name": "NOTIFS BDD",
+            "description": "script de vérification des ressources au niveau des serveurs BDDs.",
+            "base_url": "https://algdbawebs.corp.sonatrach.dz/php/",
+            "login_url": "https://algdbawebs.corp.sonatrach.dz/php/",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_check_bdds",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "NOTIFICATIONS",
+            "status": "active",
+            "users_filter": ""
+        },
+        {
+            "application_id": "copy-schema",
+            "application_name": "COPY SCHEMA",
+            "description": "Copie schémas entre BDDs.",
+            "base_url": "https://algdbawebs.corp.sonatrach.dz/CopySchema/",
+            "login_url": "https://algdbawebs.corp.sonatrach.dz/CopySchema/",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_copy_schema",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "DATABASE",
+            "status": "active",
+            "users_filter": "",
+            "session_mapping": {
+                "admin_user": "{username}"
+            }
+        },
+        {
+            "application_id": "init-pdb",
+            "application_name": "INIT PDB",
+            "description": "Initialisation d'un nouveau PDB.",
+            "base_url": "https://algdbawebs.corp.sonatrach.dz/CreatePDB/index.php",
+            "login_url": "https://algdbawebs.corp.sonatrach.dz/CreatePDB/index.php",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_init_pdb",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "DATABASE",
+            "status": "active",
+            "users_filter": "",
+            "session_mapping": {
+                "admin_user": "{username}"
+            }
+        },
+        {
+            "application_id": "share-obj",
+            "application_name": "SHARE OBJECTS BETWEEN PDBS",
+            "description": "partage les tables et les vues entre PDBs.",
+            "base_url": "https://algdbawebs.corp.sonatrach.dz/CreatePDB/index.php",
+            "login_url": "https://algdbawebs.corp.sonatrach.dz/CreatePDB/index.php",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_share_obj",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "DATABASE",
+            "status": "active",
+            "users_filter": "",
+            "session_mapping": {
+                "admin_user": "{username}"
+            }
+        },
+        {
+            "application_id": "planka",
+            "application_name": "PLANKA TASK MNGT",
+            "description": "gestion des taches DBA.",
+            "base_url": "http://10.118.3.131:1101/login",
+            "login_url": "http://10.118.3.131:1101/login",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_planka",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "AUTRES APPLICATIONS",
+            "status": "active",
+            "users_filter": ""
+        },
+        {
+            "application_id": "gitlab-prod",
+            "application_name": "GITLAB PROD",
+            "description": "gitlab.",
+            "base_url": "http://10.118.3.132:6099/admin/users",
+            "login_url": "http://10.118.3.132:6099/admin/users",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_gitlab_prod",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "DEVOPS",
+            "status": "active",
+            "users_filter": ""
+        },
+        {
+            "application_id": "vSphere",
+            "application_name": "VMWARE VSPHERE",
+            "description": "gestion des VMs.",
+            "base_url": "https://10.11.10.100/",
+            "login_url": "https://10.11.10.100/",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_vsphere",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "AUTRES APPLICATIONS",
+            "status": "active",
+            "users_filter": ""
+        },
+        {
+            "application_id": "vmware-cloud",
+            "application_name": "VMWARE CLOUD SERVICES",
+            "description": "VRA: gestion des VMs.",
+            "base_url": "https://private.shcloud.sonatrach.dz/",
+            "login_url": "https://private.shcloud.sonatrach.dz/",
+            "sso_enabled": false,
+            "sso_validate_url": "https://10.118.3.100/mbsso/api/sso/validate",
+            "client_id": "cli_vsphere",
+            "client_secret_hash": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+            "logo": "",
+            "category": "AUTRES APPLICATIONS",
+            "status": "active",
+            "users_filter": ""
+        }
+    ]
+}
+

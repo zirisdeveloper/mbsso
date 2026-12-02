@@ -1,0 +1,15 @@
+{
+    "host": "ad-dc01.entreprise.dz",
+    "port": 636,
+    "use_tls": "ldaps",
+    "base_dn": "DC=entreprise,DC=dz",
+    "bind_dn": "CN=svc_mbsso,OU=ServiceAccounts,DC=entreprise,DC=dz",
+    "bind_password": "A_REMPLACER_PAR_MOT_DE_PASSE_COMPTE_TECHNIQUE",
+    "domain": "entreprise.dz",
+    "user_attribute": "sAMAccountName",
+    "user_filter": "(!(userAccountControl:1.2.840.113556.1.4.803:=2))",
+    "timeout": 5,
+    "tls_verify": true,
+    "tls_ca_cert": "/etc/ssl/certs/entreprise-ad-ca.crt"
+}
+

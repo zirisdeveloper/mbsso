@@ -1,0 +1,24 @@
+# Protection globale lorsque le répertoire racine est déployé dans un sous-dossier Apache
+Options -Indexes -MultiViews
+
+# Interdiction d'accès aux fichiers cachés et sensibles
+<FilesMatch "(^\.|\.(env|conf|json|log|md|sh|lock|bak|sql|ini)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Blocage explicite des répertoires applicatifs internes
+    RewriteRule ^(app|config|deploy|docs|examples|storage|tests|vendor)(/|$) - [F,L,NC]
+
+    # Évite toute boucle interne AH00124 lors des sous-requêtes vers public/
+    RewriteCond %{ENV:REDIRECT_STATUS} !^$
+    RewriteRule ^ - [L]
+
+    # Routage transparent vers le point d'entrée public/
+    RewriteRule ^$ public/index.php [L]
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+

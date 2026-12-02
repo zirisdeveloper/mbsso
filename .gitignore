@@ -1,0 +1,6 @@
+/storage/logs/*.log
+/storage/tickets/*.json
+/storage/tickets/*.consuming.*
+/storage/cache/ratelimit/*.json
+.DS_Store
+Thumbs.db
