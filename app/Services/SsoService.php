@@ -46,7 +46,8 @@ class SsoService
             throw new RuntimeException('Application désactivée.');
         }
 
-        $allowHttp = !$this->config->isHttpsRequired();
+        // HTTPS obligatoire pour le SSO ; HTTP interne autorisé uniquement pour les liens sans SSO (sso_enabled=false)
+        $allowHttp = !$this->config->isHttpsRequired() || !$app->isSsoEnabled();
         $loginUrl = $app->getLoginUrl();
 
         if (!$this->urlService->isSafeApplicationRedirect($loginUrl, $app->getBaseUrl(), $allowHttp)) {

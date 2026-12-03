@@ -208,6 +208,22 @@ $writeConfigs = static function (string $appName = 'MBSSO', string $basePath = '
                 'logo' => '',
                 'category' => 'AUTRES APPLICATIONS',
                 'status' => 'inactive',
+                'users_filter' => '',
+            ],
+            [
+                'application_id' => 'gitlab-http',
+                'application_name' => 'GITLAB HTTP',
+                'description' => 'Application interne sans SSO en HTTP',
+                'base_url' => 'http://10.10.111.10:6099',
+                'login_url' => 'http://10.10.111.10:6099',
+                'sso_enabled' => false,
+                'sso_validate_url' => '',
+                'client_id' => 'cli_gitlab',
+                'client_secret_hash' => '',
+                'logo' => '',
+                'category' => 'DEVOPS',
+                'status' => 'active',
+                'users_filter' => '',
             ],
         ],
     ], JSON_PRETTY_PRINT));
@@ -299,6 +315,11 @@ try {
     $resLaunchForbidden = $router->dispatch(new Request('GET', '/mbsso/sso/launch/oam-restricted'));
     assertEquals(302, $resLaunchForbidden->getStatusCode(), 'Lancement direct d\'une app restreinte redirige vers HOME');
     assertEquals('/mbsso/home', $resLaunchForbidden->getHeaders()['Location'] ?? '', 'Redirection vers HOME en cas d\'accès non autorisé par users_filter');
+
+    // Lancement d'une application interne HTTP sans SSO (sso_enabled = false)
+    $resLaunchHttpNoSso = $router->dispatch(new Request('GET', '/mbsso/sso/launch/gitlab-http'));
+    assertEquals(302, $resLaunchHttpNoSso->getStatusCode(), 'Lancement app HTTP sans SSO redirige (302)');
+    assertEquals('http://10.10.111.10:6099', $resLaunchHttpNoSso->getHeaders()['Location'] ?? '', 'Redirection HTTP autorisée uniquement quand sso_enabled=false');
 
     // Lancement SSO pour alpha
     $resLaunch = $router->dispatch(new Request('GET', '/mbsso/sso/launch/alpha'));

@@ -335,16 +335,21 @@ class ApplicationService
         $loginUrl = trim((string) ($input['login_url'] ?? ''));
         $validateUrl = trim((string) ($input['sso_validate_url'] ?? ''));
 
-        $allowHttp = !$this->config->isHttpsRequired();
+        $ssoEnabled = !empty($input['sso_enabled']);
+        $allowHttp = !$this->config->isHttpsRequired() || !$ssoEnabled;
         if (!$this->urlService->isSafeApplicationRedirect($baseUrl, $baseUrl, $allowHttp)) {
-            throw new InvalidArgumentException("L'URL de base (base_url) doit être une URL HTTPS valide.");
+            throw new InvalidArgumentException(
+                $ssoEnabled
+                    ? "L'URL de base (base_url) doit être une URL HTTPS valide lorsque le SSO est activé."
+                    : "L'URL de base (base_url) doit être une URL HTTP/HTTPS valide."
+            );
         }
 
         if (!$this->urlService->isSafeApplicationRedirect($loginUrl, $baseUrl, $allowHttp)) {
-            throw new InvalidArgumentException("L'URL de connexion (login_url) doit être en HTTPS et correspondre au domaine de base_url.");
+            throw new InvalidArgumentException("L'URL de connexion (login_url) doit correspondre au domaine, protocole et port de base_url.");
         }
 
-        if ($validateUrl !== '' && !$this->urlService->isSafeApplicationRedirect($validateUrl, $this->config->getBaseUrl(), $allowHttp)) {
+        if ($validateUrl !== '' && !$this->urlService->isSafeApplicationRedirect($validateUrl, $this->config->getBaseUrl(), !$this->config->isHttpsRequired())) {
             throw new InvalidArgumentException("L'URL de validation SSO est invalide.");
         }
 
